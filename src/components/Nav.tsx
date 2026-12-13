@@ -4,12 +4,14 @@ import { useEffect, useState } from "react";
 import { List, X } from "@phosphor-icons/react";
 import { profile } from "@/content/cv";
 import { cn } from "@/lib/utils";
+import { SoundToggle } from "@/components/launch";
 
 const LINKS = [
   { href: "#about", label: "About" },
-  { href: "#experience", label: "Experience" },
+  { href: "#missions", label: "Missions" },
+  { href: "#hire", label: "Hire" },
   { href: "#stack", label: "Stack" },
-  { href: "#education", label: "Education" },
+  { href: "#credentials", label: "Credentials" },
   { href: "#contact", label: "Contact" },
 ];
 
@@ -55,7 +57,7 @@ export function Nav() {
       <div className="mx-auto flex h-16 w-full max-w-[var(--shell)] items-center justify-between px-5 sm:px-8">
         <a
           href="#top"
-          className="group flex items-center gap-2.5 text-sm font-semibold tracking-tight"
+          className="group flex items-center gap-2.5 whitespace-nowrap text-sm font-semibold tracking-tight"
         >
           <span className="relative grid h-8 w-8 place-items-center rounded-full border border-border">
             <span className="h-1.5 w-1.5 rounded-full bg-accent transition-transform duration-300 group-hover:scale-150" />
@@ -65,7 +67,7 @@ export function Nav() {
           <span className="text-muted-foreground">Al Birawi</span>
         </a>
 
-        <nav aria-label="Sections" className="hidden md:block">
+        <nav aria-label="Sections" className="hidden lg:block">
           <ul className="flex items-center gap-1">
             {LINKS.map((l) => (
               <li key={l.href}>
@@ -88,9 +90,10 @@ export function Nav() {
         </nav>
 
         <div className="flex items-center gap-2">
+          <SoundToggle />
           <a
             href={`mailto:${profile.email}`}
-            className="hidden min-h-10 items-center rounded-full bg-foreground px-5 text-sm font-medium text-background transition-opacity duration-200 hover:opacity-85 sm:inline-flex"
+            className="hidden min-h-10 items-center whitespace-nowrap rounded-full bg-foreground px-5 text-sm font-medium text-background transition-opacity duration-200 hover:opacity-85 sm:inline-flex"
           >
             Get in touch
           </a>
@@ -100,7 +103,7 @@ export function Nav() {
             aria-expanded={open}
             aria-controls="mobile-nav"
             aria-label={open ? "Close menu" : "Open menu"}
-            className="grid h-11 w-11 place-items-center rounded-full border border-border md:hidden"
+            className="grid h-11 w-11 place-items-center rounded-full border border-border lg:hidden"
           >
             {open ? <X size={18} aria-hidden="true" /> : <List size={18} aria-hidden="true" />}
           </button>
@@ -111,7 +114,7 @@ export function Nav() {
       <div
         id="mobile-nav"
         hidden={!open}
-        className="border-t border-border bg-background/95 backdrop-blur-xl md:hidden"
+        className="border-t border-border bg-background/95 backdrop-blur-xl lg:hidden"
       >
         <ul className="mx-auto flex max-w-[var(--shell)] flex-col px-5 py-2">
           {LINKS.map((l) => (

@@ -24,10 +24,12 @@ export const metadata: Metadata = {
     template: `%s · ${profile.name}`,
   },
   description:
-    "Portfolio of Abdalsalam Al Birawi, senior front-end developer specialising in React, Next.js and TypeScript. Six years building fintech, verification and consumer platforms.",
+    "Portfolio of Abdalsalam Al Birawi, senior software engineer working end-to-end with React, Next.js, Node.js and TypeScript. 6+ years building fintech and identity verification platforms used by 50+ companies.",
   keywords: [
     "Abdalsalam Al Birawi",
-    "Front-end Developer",
+    "Senior Software Engineer",
+    "Full-stack Developer",
+    "Node.js",
     "React",
     "Next.js",
     "TypeScript",
@@ -37,7 +39,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: `${profile.name} — ${profile.title}`,
     description:
-      "Six years building fintech, verification and consumer platforms with React and Next.js.",
+      "6+ years building fintech and identity verification platforms end-to-end with React, Next.js and Node.js.",
     type: "website",
   },
 };

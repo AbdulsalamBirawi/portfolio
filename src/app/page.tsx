@@ -1,16 +1,14 @@
 import { Motion } from "@/components/Motion";
 import { Nav } from "@/components/Nav";
 import { Hero } from "@/components/Hero";
-import { Starfield } from "@/components/Starfield";
+import { SpaceCanvas } from "@/components/space/SpaceCanvas";
 import { CursorGlow, ScrollProgress } from "@/components/interactive";
-import {
-  About,
-  Contact,
-  Education,
-  Experience,
-  Footer,
-  StackSection,
-} from "@/components/sections";
+import { CursorTag, LaunchGate } from "@/components/launch";
+import { Docking } from "@/components/Docking";
+import { Missions } from "@/components/Missions";
+import { Hire } from "@/components/Hire";
+import { Deck } from "@/components/Deck";
+import { Contact, Footer, StackSection } from "@/components/sections";
 
 export default function Home() {
   return (
@@ -23,19 +21,26 @@ export default function Home() {
       </a>
 
       {/* Ambient layers, behind everything */}
-      <Starfield />
+      <noscript>
+        <style>{`.launch-gate{display:none!important}`}</style>
+      </noscript>
+      <LaunchGate />
+      <CursorTag />
+
+      <SpaceCanvas />
       <CursorGlow />
       <ScrollProgress />
 
       <Nav />
 
       <Motion>
-        <main>
+        <main className="relative z-10">
           <Hero />
-          <About />
-          <Experience />
+          <Docking />
+          <Missions />
+          <Hire />
           <StackSection />
-          <Education />
+          <Deck />
           <Contact />
         </main>
         <Footer />
