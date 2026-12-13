@@ -5,14 +5,16 @@
 
 export const profile = {
   name: "Abdalsalam Al Birawi",
-  title: "Senior Front-end Developer",
-  tagline: "React · Next.js · TypeScript",
+  title: "Senior Software Engineer",
+  tagline: "React · Next.js · Node.js · TypeScript",
   summary:
-    "Software engineer with strong experience in problem solving and UI/UX, always striving to become a better web developer. Friendly, professional, able to work alone or in groups, and under pressure.",
+    "Senior Software Engineer with 6+ years building fintech and identity verification platforms used by 50+ companies and processing tens of thousands of verifications a month. Builds features end-to-end with React, Next.js, Node.js and TypeScript, from APIs and databases to UI, testing, CI/CD and deployment. Led a platform re-architecture to Next.js 14 and TypeScript and mentors developers through code review.",
   location: "Aleppo, Syria",
+  availability: "Open to relocation & remote",
   email: "abdalsalamalbirawi@gmail.com",
-  phone: "+963 932583562",
+  phone: "+963 932 583 562",
   linkedin: "https://www.linkedin.com/in/abdalsalam-albirawi",
+  portfolio: "https://abdalsalam-albirawi.netlify.app",
   portfolioHandle: "abdalsalam_albirawi",
 } as const;
 
@@ -28,129 +30,129 @@ export type Job = {
 export const experience: Job[] = [
   {
     company: "Authentica, T2",
-    role: "Senior Front-end Developer",
+    role: "Senior Software Engineer",
     location: "Riyadh, KSA",
-    period: "1/2026 – present",
+    period: "Jan 2026 – Present",
     start: "2026",
     bullets: [
       {
-        title: "Architectural redesign & development",
-        body: "Took ownership of features end-to-end, spearheading an architectural redesign to resolve core limitations in scalability and long-term maintainability. Architected the frontend using Next.js 14 and TypeScript, with Redux Toolkit for robust state management.",
+        title: "Platform architecture",
+        body: "Led the re-architecture of the platform to remove scalability and maintainability limits, moving it to Next.js 14 and TypeScript with server-side API routes and Redux Toolkit. Owned features end-to-end, from technical design to production release.",
       },
       {
-        title: "High-quality, responsive interfaces",
-        body: "Developed user-centric interfaces that perform reliably across web platforms. Standardised UI/UX using MUI for a modern, responsive and accessible interface, focused on professional-grade product quality.",
+        title: "Authentication & security",
+        body: "Built OTP verification and Nafath single sign-on (SSO) flows across server and client.",
       },
       {
-        title: "API integration & automation",
-        body: "Integrated multi-channel APIs (SMS, Email, Voice, WhatsApp, Nafath), streamlining communication workflows and implementing automation in verification logic.",
+        title: "Identity verification system",
+        body: "Built the multi-channel verification system (SMS, Email, Voice, WhatsApp and Nafath), with server-side provider integrations in Next.js API routes and server actions and a SQL data layer, processing tens of thousands of verifications per month.",
+      },
+      {
+        title: "Testing & delivery",
+        body: "Wrote unit and end-to-end tests with Jest, React Testing Library and Cypress, and worked on GitLab CI pipelines and Docker and Vercel deployments.",
+      },
+      {
+        title: "Code review & mentoring",
+        body: "Reviewed pull requests and mentored other developers on the team.",
       },
     ],
   },
   {
     company: "MOOLA, T2",
-    role: "Front-end Developer",
+    role: "Software Engineer",
     location: "Riyadh, KSA",
-    period: "8/2024 – 1/2026",
+    period: "Aug 2024 – Jan 2026",
     start: "2024",
     bullets: [
       {
-        title: "Scalable fintech platforms",
-        body: "Engineered scalable financial platforms using Next.js with strong proficiency in JavaScript and React.js, supporting real-time operations for expense management and corporate card issuance.",
+        title: "Fintech platform",
+        body: "Engineered core modules of a corporate expense management and card issuance platform used by 50+ companies, built with Next.js and React and handling real-time financial operations.",
       },
       {
-        title: "Mobile-first & intuitive experiences",
-        body: "Built mobile-first, consumer-facing applications with intuitive interfaces, delivering seamless user experiences.",
+        title: "Authentication",
+        body: "Implemented JWT-based authentication and protected routes for the platform.",
       },
       {
-        title: "Data integration & API proficiency",
-        body: "Integrated complex APIs to automate financial workflows such as expense approvals and transaction categorisation, ensuring reliable experiences.",
+        title: "Workflow automation",
+        body: "Implemented automated financial workflows, including expense approvals and transaction categorization, across the API and database layers (SQL and MongoDB).",
       },
     ],
   },
   {
     company: "Growth Hacker",
-    role: "Front-end Developer",
+    role: "Frontend Developer",
     location: "Montreal, Canada",
-    period: "6/2023 – 8/2024",
+    period: "Jun 2023 – Aug 2024",
     start: "2023",
     bullets: [
       {
-        title: "User interface design excellence",
-        body: "Spearheaded the development of intuitive and visually appealing user interfaces, incorporating industry best practices and standards, noticeably enhancing the overall user experience.",
+        title: "UI development",
+        body: "Developed production user interfaces following web standards and accessibility best practices.",
       },
       {
-        title: "Front-end performance optimisation",
-        body: "Played a pivotal role in optimising front-end performance through efficient coding practices, substantially decreasing page load times and improving responsiveness across devices.",
+        title: "Performance",
+        body: "Cut page load times by more than 20% and improved responsiveness across devices by optimizing the frontend code.",
+      },
+      {
+        title: "CMS & e-commerce",
+        body: "Built and customized websites on WordPress and Shopify alongside custom frontend development, adapting themes to each project's design and requirements.",
       },
     ],
   },
   {
     company: "Uplink",
-    role: "Front-end Developer",
+    role: "Frontend Developer",
     location: "Remote",
-    period: "6/2021 – 6/2023",
+    period: "Jun 2021 – Jun 2023",
     start: "2021",
     bullets: [
       {
-        title: "Production system maintenance",
-        body: "Debugged and maintained live production systems at scale, using advanced profiling tools (Chrome DevTools, React DevTools) to address performance bottlenecks.",
+        title: "Production debugging",
+        body: "Debugged and maintained live production systems, profiling with Chrome DevTools and React DevTools to find and fix performance bottlenecks.",
       },
       {
-        title: "React best practices & optimisation",
-        body: "Applied React best practices, implemented code splitting and optimised rendering for a 20% reduction in page load times.",
+        title: "Load time",
+        body: "Cut page load times by 20% through code splitting and rendering optimization.",
       },
       {
-        title: "Collaborative workflow",
-        body: "Used modern frontend tooling (Jira for task tracking) to maintain Agile workflows and collaborate with cross-functional teams for timely deliveries.",
+        title: "Delivery",
+        body: "Worked in Agile sprints with cross-functional teams, planning and tracking work in Jira, to ship features on schedule.",
       },
     ],
   },
   {
     company: "Craft Code",
-    role: "Front-end Developer",
+    role: "Frontend Developer",
     location: "Syria",
-    period: "2/2020 – 5/2021",
+    period: "Feb 2020 – May 2021",
     start: "2020",
     bullets: [
       {
-        title: "Foundation in web development",
-        body: "Acquired a robust foundation in web development, honing essential skills in HTML, CSS and JavaScript.",
+        title: "React development",
+        body: "First professional role, building React web applications and turning UI designs into reusable, responsive components.",
       },
       {
-        title: "Responsive design & usability",
-        body: "Applied the principles of responsive design and accessibility, laying the groundwork for a strong understanding of user-centric development.",
+        title: "UI quality",
+        body: "Applied responsive design and accessibility standards to React components, building the practices behind later production work.",
       },
     ],
   },
 ];
 
-export type Skill = { name: string; level: number };
+export type StackGroup = { label: string; items: string[] };
 
-export const skills: {
-  proficient: Skill[];
-  familiar: Skill[];
-} = {
-  proficient: [
-    { name: "React", level: 95 },
-    { name: "Next.js", level: 92 },
-    { name: "TypeScript", level: 90 },
-    { name: "JavaScript", level: 93 },
-    { name: "React Native", level: 82 },
-    { name: "Angular", level: 70 },
-  ],
-  familiar: [
-    { name: "Node.js", level: 60 },
-    { name: "Express.js", level: 58 },
-    { name: "Python", level: 52 },
-    { name: "C++", level: 50 },
-    { name: "Java", level: 45 },
-  ],
-};
+/** Grouped exactly as on the CV. */
+export const stack: StackGroup[] = [
+  { label: "Frontend", items: ["React", "Next.js", "TypeScript", "JavaScript", "Redux Toolkit", "MUI", "React Native"] },
+  { label: "Backend", items: ["Node.js", "Express", "Next.js API routes", "REST APIs", "JWT", "OAuth"] },
+  { label: "Databases", items: ["PostgreSQL", "MySQL", "MongoDB", "Firebase", "Supabase"] },
+  { label: "Testing & DevOps", items: ["Jest", "React Testing Library", "Cypress", "GitLab CI", "Docker", "Vercel"] },
+  { label: "Familiar", items: ["WordPress", "Shopify", "Angular", "Python", "Java"] },
+];
 
 export const education = {
   school: "Aleppo University",
-  degree: "Bachelor in Software Engineering",
+  degree: "B.Sc. Software Engineering",
   period: "Sep 2017 – Sep 2022",
 };
 
@@ -158,13 +160,29 @@ export const awards = [
   {
     title: "Best graduation project in the faculty",
     detail:
-      "Graded 98% and nominated for the Syrian national competition for best projects.",
+      "Graded 98% and nominated for the Syrian competition for best projects.",
   },
   {
     title: "Imagine Foundation",
     detail: "Recommendation letter.",
   },
 ];
+
+export const volunteering = {
+  org: "SCPC – Syrian Collegiate Programming Contest",
+  location: "Syria",
+  role: "Director of Volunteers",
+  bullets: [
+    {
+      title: "Volunteer leadership",
+      body: "Led the volunteer team for Syria's national ICPC-affiliated programming contest, recruiting, training and organizing volunteers across the event.",
+    },
+    {
+      title: "Event operations",
+      body: "Coordinated volunteers with the organizing, judging and technical teams so registration and contest-day logistics ran on schedule.",
+    },
+  ],
+};
 
 export const languages = [
   { name: "Arabic", level: "Native", value: 100 },
@@ -175,15 +193,15 @@ export const languages = [
 export const references = [
   {
     name: "Abdel Rahman Bashir",
-    role: "Technical Lead, Growth Hacker",
+    role: "Tech Lead, Growth Hacker",
     email: "a.bashir@growth-hacker.ca",
   },
   {
     name: "Faris Shahateet",
-    role: "Technical Lead, MOOLA",
+    role: "Tech Lead, MOOLA",
     email: "f.shahateet@moolapay.io",
   },
 ];
 
-/** Total years of professional front-end experience, used as the arcade "score". */
+/** Total years of professional experience. */
 export const yearsOfExperience = 6;

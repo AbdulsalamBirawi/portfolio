@@ -12,8 +12,8 @@
   --foreground: #f8fafc;
   --card: #12151d;
   --muted: #1a1f2a;
-  --muted-foreground: #9aa7b8;
-  --secondary: #c8d2e0;
+  --muted-foreground: #aeb9c8;
+  --secondary: #d5dde8;
   --accent: #3b82f6;
   --accent-soft: #60a5fa;
   --accent-foreground: #ffffff;
@@ -89,13 +89,11 @@ canvas {
   letter-spacing: -0.045em;
   line-height: 0.95;
 }
-
 .h-section {
   font-weight: 600;
   letter-spacing: -0.03em;
   line-height: 1.08;
 }
-
 .eyebrow {
   font-family: var(--font-jetbrains), ui-monospace, monospace;
   font-size: 0.7rem;
@@ -104,13 +102,10 @@ canvas {
   text-transform: uppercase;
   color: var(--muted-foreground);
 }
-
 .readout {
   font-family: var(--font-jetbrains), ui-monospace, monospace;
   font-variant-numeric: tabular-nums;
 }
-
-/* Gradient text, per the Inter system's display treatment. */
 .text-gradient {
   background: linear-gradient(
     180deg,
@@ -121,23 +116,17 @@ canvas {
   background-clip: text;
   color: transparent;
 }
-
-/* --- Surfaces ----------------------------------------------------------- */
 .glass {
   background: color-mix(in srgb, var(--card) 72%, transparent);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   backdrop-filter: blur(14px);
 }
-
 .hairline {
   border-top: 1px solid var(--border);
 }
-
-/* Star field, drawn with gradients so it costs no image request. */
 .starfield {
-  background-image:
-    radial-gradient(1.4px 1.4px at 12% 22%, rgba(255, 255, 255, 0.9), transparent),
+  background-image: radial-gradient(1.4px 1.4px at 12% 22%, rgba(255, 255, 255, 0.9), transparent),
     radial-gradient(1.2px 1.2px at 68% 14%, rgba(255, 255, 255, 0.7), transparent),
     radial-gradient(1.6px 1.6px at 84% 62%, rgba(255, 255, 255, 0.85), transparent),
     radial-gradient(1px 1px at 32% 71%, rgba(255, 255, 255, 0.6), transparent),
@@ -147,17 +136,12 @@ canvas {
     radial-gradient(1px 1px at 44% 90%, rgba(255, 255, 255, 0.5), transparent);
   background-size: 100% 100%;
 }
-
-/* Aurora wash behind sections. */
 .nebula-glow {
   overflow-x: clip;
 }
-
 .nebula-glow::before {
   content: "";
   position: absolute;
-  /* Kept inside the horizontal bounds: a blurred radial reads the same, and
-     any horizontal bleed would add page width on small screens. */
   inset: -20% 0 auto 0;
   height: 60%;
   background: radial-gradient(
@@ -169,17 +153,11 @@ canvas {
   filter: blur(20px);
   pointer-events: none;
 }
-
-/* --- Motion ------------------------------------------------------------- */
-/* Animated elements are hidden only once <Motion> is live (it adds
-   `motion-ready` before first paint). If the animation layer never runs, they
-   simply stay visible. */
 .motion-ready [data-reveal],
 .motion-ready [data-split] {
   opacity: 0;
   will-change: transform, opacity;
 }
-
 @keyframes drift {
   from {
     transform: translate3d(0, 0, 0);
@@ -188,7 +166,6 @@ canvas {
     transform: translate3d(-60px, -30px, 0);
   }
 }
-
 @keyframes orbit-spin {
   from {
     transform: rotate(0deg);
@@ -197,7 +174,6 @@ canvas {
     transform: rotate(360deg);
   }
 }
-
 @keyframes twinkle {
   0%,
   100% {
@@ -207,7 +183,6 @@ canvas {
     opacity: 1;
   }
 }
-
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -225,19 +200,13 @@ canvas {
     transform: none !important;
   }
 }
-
-/* --- Live surfaces ------------------------------------------------------ */
-
-/* Pointer-tracking highlight + hairline that brightens on approach. */
 .spotlight {
   position: relative;
   isolation: isolate;
-  transition:
-    transform 400ms cubic-bezier(0.16, 1, 0.3, 1),
+  transition: transform 400ms cubic-bezier(0.16, 1, 0.3, 1),
     border-color 300ms ease;
   transform-style: preserve-3d;
 }
-
 .spotlight::before {
   content: "";
   position: absolute;
@@ -252,16 +221,12 @@ canvas {
     transparent 62%
   );
 }
-
 .spotlight:hover::before {
   opacity: 1;
 }
-
-/* Animated conic border, revealed on hover. */
 .beam-border {
   position: relative;
 }
-
 .beam-border::after {
   content: "";
   position: absolute;
@@ -274,8 +239,7 @@ canvas {
     rgba(96, 165, 250, 0.85) 40deg,
     transparent 120deg
   );
-  -webkit-mask:
-    linear-gradient(#000 0 0) content-box,
+  -webkit-mask: linear-gradient(#000 0 0) content-box,
     linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
   mask-composite: exclude;
@@ -283,37 +247,29 @@ canvas {
   transition: opacity 400ms ease;
   pointer-events: none;
 }
-
 .beam-border:hover::after {
   opacity: 1;
   animation: beam-spin 2.6s linear infinite;
 }
-
 @property --beam-angle {
   syntax: "<angle>";
   initial-value: 0deg;
   inherits: false;
 }
-
 @keyframes beam-spin {
   to {
     --beam-angle: 360deg;
   }
 }
-
-/* Aurora blobs that breathe behind sections. */
 .aurora {
   position: absolute;
   border-radius: 999px;
-  /* Blobs are deliberately larger than their container; clipping is handled by
-     the container, and max-width stops them widening a narrow viewport. */
   max-width: 100vw;
   filter: blur(90px);
   opacity: 0.5;
   pointer-events: none;
   animation: aurora-drift 22s ease-in-out infinite alternate;
 }
-
 @keyframes aurora-drift {
   0% {
     transform: translate3d(0, 0, 0) scale(1);
@@ -325,8 +281,6 @@ canvas {
     transform: translate3d(-5%, 5%, 0) scale(0.95);
   }
 }
-
-/* Shimmer that sweeps across display type. */
 .shimmer {
   background: linear-gradient(
     100deg,
@@ -341,7 +295,6 @@ canvas {
   color: transparent;
   animation: shimmer-sweep 7s ease-in-out infinite;
 }
-
 @keyframes shimmer-sweep {
   0%,
   100% {
@@ -351,8 +304,6 @@ canvas {
     background-position: -40% 0;
   }
 }
-
-/* Film grain over the whole page, so photography reads as captured. */
 .grain::after {
   content: "";
   position: fixed;
@@ -363,34 +314,34 @@ canvas {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   animation: grain-shift 700ms steps(3) infinite;
 }
-
 @keyframes grain-shift {
-  0% { background-position: 0 0; }
-  33% { background-position: -30px 20px; }
-  66% { background-position: 20px -30px; }
-  100% { background-position: 0 0; }
+  0% {
+    background-position: 0 0;
+  }
+  33% {
+    background-position: -30px 20px;
+  }
+  66% {
+    background-position: 20px -30px;
+  }
+  100% {
+    background-position: 0 0;
+  }
 }
-
-/* Marquee ribbon. */
 .marquee-track {
   animation: marquee 38s linear infinite;
 }
-
 .marquee:hover .marquee-track {
   animation-play-state: paused;
 }
-
 @keyframes marquee {
   to {
     transform: translateX(-100%);
   }
 }
-
-/* Kinetic type: characters start below their line and rise into place. */
 .split-line {
   overflow: hidden;
 }
-
 @media (prefers-reduced-motion: reduce) {
   .marquee-track,
   .aurora,
@@ -407,4 +358,130 @@ canvas {
   .spotlight {
     transform: none !important;
   }
+}
+
+/* ======================================================================
+   Story layer: launch gate, docking, missions, lunar hire, deck, tower
+   ====================================================================== */
+
+/* Accent phrases and section titles: Inter, upright, a touch tighter. */
+.accent-type {
+  font-family: var(--font-inter), system-ui, sans-serif;
+  font-style: normal;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+.accent-type em,
+.accent-type i {
+  font-style: normal;
+}
+
+/*
+ * Readability over the 3D scene, without touching the scene itself: page text
+ * gets a soft dark halo of the page colour, so it stays legible when a bright
+ * planet, sun or station passes behind it. Solid buttons opt out.
+ */
+main,
+footer {
+  text-shadow:
+    0 1px 2px rgb(6 7 12 / 0.9),
+    0 0 12px rgb(6 7 12 / 0.85),
+    0 0 28px rgb(6 7 12 / 0.6);
+}
+/* Gradient-filled text is transparent, so a text-shadow would show through
+   it; a drop-shadow sits behind the painted glyphs instead. */
+main .text-gradient,
+main .shimmer,
+main .bg-clip-text {
+  text-shadow: none;
+  filter: drop-shadow(0 0 10px rgb(6 7 12 / 0.75)) drop-shadow(0 1px 2px rgb(6 7 12 / 0.8));
+}
+main .text-gradient *,
+main .shimmer *,
+main .bg-clip-text * {
+  text-shadow: none;
+}
+main .bg-foreground,
+main .bg-foreground *,
+footer .bg-foreground,
+footer .bg-foreground * {
+  text-shadow: none;
+}
+
+/* --- Launch gate ------------------------------------------------------- */
+.planet {
+  background:
+    radial-gradient(circle at 32% 28%, #cfe3ff 0%, #6ea8ff 18%, #2b5fd9 45%, #0d1f52 78%, #050b1f 100%);
+  box-shadow:
+    0 0 60px rgba(59, 130, 246, 0.55),
+    inset -14px -18px 30px rgba(0, 0, 0, 0.55);
+}
+
+.warp {
+  background: repeating-conic-gradient(
+    from 0deg,
+    rgba(191, 219, 254, 0.55) 0deg 0.6deg,
+    transparent 0.6deg 9deg
+  );
+  -webkit-mask: radial-gradient(circle, transparent 6%, #000 30%, transparent 70%);
+  mask: radial-gradient(circle, transparent 6%, #000 30%, transparent 70%);
+}
+
+@keyframes gate-pulse {
+  from { transform: scale(1); opacity: 0.9; }
+  to { transform: scale(1.7); opacity: 0; }
+}
+
+@keyframes count-pop {
+  from { transform: scale(1.8); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.cursor-tag[data-active="true"] span {
+  background: #f8fafc;
+  color: #06070c;
+}
+
+/* --- 3D scene cursors --------------------------------------------------- */
+html.hovering-3d,
+html.hovering-3d body { cursor: pointer; }
+html.grabbing,
+html.grabbing * { cursor: grabbing !important; user-select: none; }
+
+/* --- Contact transmissions ---------------------------------------------- */
+.transmit::before {
+  content: "";
+  position: absolute;
+  inset: auto 0 -1px 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #60a5fa, transparent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 600ms cubic-bezier(.2,.8,.2,1);
+}
+.transmit:hover::before,
+.transmit:focus-visible::before { transform: scaleX(1); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .motion-ready .hire-mode-2 {
+    position: absolute;
+    inset: 0;
+    visibility: hidden;
+  }
+}
+
+/* --- Stack tower ------------------------------------------------------- */
+.stack-module {
+  background: linear-gradient(180deg, #12182a, #0b1020);
+  border: 1px solid rgba(96, 165, 250, 0.28);
+  color: var(--secondary);
+  transition: border-color 200ms ease, color 200ms ease, box-shadow 200ms ease;
+}
+.stack-module--core {
+  background: linear-gradient(180deg, #1e3a8a, #142a5c);
+  color: #fff;
+}
+.stack-module:hover {
+  border-color: #93c5fd;
+  box-shadow: 0 0 24px rgba(59, 130, 246, 0.45);
 }

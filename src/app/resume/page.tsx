@@ -7,31 +7,14 @@ import {
   languages,
   profile,
   references,
-  skills,
+  stack,
+  volunteering,
 } from "@/content/cv";
 
 export const metadata: Metadata = {
   title: "Resume",
-  description: `Resume of ${profile.name} — ${profile.title}. React, Next.js, TypeScript.`,
+  description: `Resume of ${profile.name} — ${profile.title}. React, Next.js, Node.js, TypeScript.`,
 };
-
-function SkillBar({ name, level }: { name: string; level: number }) {
-  return (
-    <li className="grid grid-cols-[minmax(6rem,8rem)_1fr] items-center gap-3">
-      <span className="font-mono text-sm">{name}</span>
-      <span
-        className="h-2.5 w-full bg-muted"
-        role="img"
-        aria-label={`${name}: ${level} out of 100`}
-      >
-        <span
-          className="block h-full bg-secondary"
-          style={{ width: `${level}%` }}
-        />
-      </span>
-    </li>
-  );
-}
 
 export default function ResumePage() {
   return (
@@ -68,7 +51,9 @@ export default function ResumePage() {
               {profile.phone}
             </a>
           </li>
-          <li className="text-muted-foreground">{profile.location}</li>
+          <li className="text-muted-foreground">
+            {profile.location} · {profile.availability}
+          </li>
           <li>
             <a
               className="underline decoration-secondary underline-offset-4 hover:text-secondary"
@@ -122,6 +107,27 @@ export default function ResumePage() {
         </ol>
       </section>
 
+      <section aria-labelledby="volunteering-heading" className="mt-12">
+        <h2
+          id="volunteering-heading"
+          className="font-mono text-xs uppercase tracking-[0.3em] text-secondary"
+        >
+          Volunteering
+        </h2>
+        <h3 className="mt-6 font-mono text-lg font-bold">{volunteering.role}</h3>
+        <p className="mt-1 text-sm text-muted-foreground">
+          {volunteering.org} · {volunteering.location}
+        </p>
+        <ul className="mt-4 space-y-3">
+          {volunteering.bullets.map((b) => (
+            <li key={b.title} className="border-l border-border pl-4 leading-relaxed">
+              <strong className="font-semibold text-foreground">{b.title}:</strong>{" "}
+              <span className="text-muted-foreground">{b.body}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+
       <section aria-labelledby="skills-heading" className="mt-12">
         <h2
           id="skills-heading"
@@ -129,24 +135,14 @@ export default function ResumePage() {
         >
           Stack
         </h2>
-        <div className="mt-6 grid gap-8 sm:grid-cols-2">
-          <div>
-            <h3 className="font-mono text-sm font-bold uppercase">Proficient</h3>
-            <ul className="mt-4 space-y-3">
-              {skills.proficient.map((s) => (
-                <SkillBar key={s.name} {...s} />
-              ))}
-            </ul>
-          </div>
-          <div>
-            <h3 className="font-mono text-sm font-bold uppercase">Familiar</h3>
-            <ul className="mt-4 space-y-3">
-              {skills.familiar.map((s) => (
-                <SkillBar key={s.name} {...s} />
-              ))}
-            </ul>
-          </div>
-        </div>
+        <dl className="mt-6 space-y-4">
+          {stack.map((g) => (
+            <div key={g.label} className="grid gap-1 sm:grid-cols-[10rem_1fr] sm:gap-4">
+              <dt className="font-mono text-sm font-bold uppercase">{g.label}</dt>
+              <dd className="text-muted-foreground">{g.items.join(", ")}</dd>
+            </div>
+          ))}
+        </dl>
       </section>
 
       <section aria-labelledby="education-heading" className="mt-12">
